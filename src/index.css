@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   NOD — Design System
+   Glass · Blur · Transparency · Depth · iOS Aesthetics
+   ============================================================ */
+
+/* ── Custom Properties ──────────────────────────────────────── */
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+
+  /* Glass layers */
+  --glass-bg-subtle:    rgba(255, 255, 255, 0.05);
+  --glass-bg-light:     rgba(255, 255, 255, 0.08);
+  --glass-bg-medium:    rgba(255, 255, 255, 0.12);
+  --glass-bg-strong:    rgba(255, 255, 255, 0.18);
+  --glass-border:       rgba(255, 255, 255, 0.14);
+  --glass-border-light: rgba(255, 255, 255, 0.22);
+  --glass-highlight:    rgba(255, 255, 255, 0.20);
+  --glass-shadow:       rgba(0, 0, 0, 0.35);
+  --glass-inner-shadow: rgba(0, 0, 0, 0.12);
+
+  /* Typography */
+  --text-primary:   rgba(255, 255, 255, 0.92);
+  --text-secondary: rgba(255, 255, 255, 0.50);
+  --text-tertiary:  rgba(255, 255, 255, 0.30);
+
+  /* Backdrop blur levels */
+  --blur-sm:  blur(8px) saturate(160%);
+  --blur-md:  blur(20px) saturate(180%);
+  --blur-lg:  blur(36px) saturate(200%);
+  --blur-xl:  blur(60px) saturate(200%);
+
+  /* Radius */
+  --radius-sm:  12px;
+  --radius-md:  20px;
+  --radius-lg:  28px;
+  --radius-xl:  36px;
+  --radius-2xl: 48px;
+
+  /* Transitions */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-soft:   cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Base Reset ──────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #0a0a0b;
+  color: var(--text-primary);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+/* ── Selection ───────────────────────────────────────────────── */
+::selection {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 0; }
+
+/* ── Glass Utilities ─────────────────────────────────────────── */
+
+/* Base glass card */
+.glass {
+  background: var(--glass-bg-light);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 8px 32px var(--glass-shadow),
+    0 1px 0 var(--glass-highlight) inset,
+    0 -1px 0 var(--glass-inner-shadow) inset;
+}
+
+/* Frosted — more opaque, heavier blur */
+.glass-frosted {
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: var(--blur-lg);
+  -webkit-backdrop-filter: var(--blur-lg);
+  border: 1px solid var(--glass-border-light);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 16px 48px rgba(0,0,0,0.40),
+    0 1px 0 rgba(255,255,255,0.25) inset,
+    0 -1px 0 rgba(0,0,0,0.15) inset,
+    0 0 0 0.5px rgba(255,255,255,0.08) inset;
+}
+
+/* Clear — minimal background, shows through */
+.glass-clear {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  box-shadow:
+    0 4px 16px rgba(0,0,0,0.20),
+    0 1px 0 rgba(255,255,255,0.12) inset;
+}
+
+/* Button — pressable glass element */
+.glass-btn {
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 4px 24px rgba(0,0,0,0.30),
+    0 1px 0 rgba(255,255,255,0.30) inset,
+    0 -1px 0 rgba(0,0,0,0.20) inset;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s var(--ease-soft),
+              box-shadow  0.2s var(--ease-soft),
+              border-color 0.2s var(--ease-soft);
+}
+
+.glass-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow:
+    0 6px 32px rgba(0,0,0,0.35),
+    0 1px 0 rgba(255,255,255,0.38) inset,
+    0 -1px 0 rgba(0,0,0,0.20) inset;
+}
+
+.glass-btn:active {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 2px 12px rgba(0,0,0,0.25),
+    0 0.5px 0 rgba(255,255,255,0.20) inset;
+}
+
+/* Input glass */
+.glass-input {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 2px 12px rgba(0,0,0,0.20),
+    0 1px 0 rgba(255,255,255,0.10) inset;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.25s var(--ease-soft),
+              background   0.25s var(--ease-soft),
+              box-shadow   0.25s var(--ease-soft);
+}
+
+.glass-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 4px 20px rgba(0,0,0,0.25),
+    0 0 0 3px rgba(255,255,255,0.05),
+    0 1px 0 rgba(255,255,255,0.14) inset;
+}
+
+/* ── Themes ─────────────────────────────────────────────────── */
+body.theme-frost {
+  --blob-1: radial-gradient(circle, rgba(160, 140, 120, 0.6), transparent 70%);
+  --blob-2: radial-gradient(circle, rgba(100, 120, 140, 0.5), transparent 70%);
+  --blob-3: radial-gradient(circle, rgba(140, 130, 150, 0.35), transparent 70%);
+  --bg-base: #0a0a0b;
+}
+
+body.theme-dusk {
+  --blob-1: radial-gradient(circle, rgba(90, 70, 160, 0.65), transparent 70%);
+  --blob-2: radial-gradient(circle, rgba(50, 100, 150, 0.55), transparent 70%);
+  --blob-3: radial-gradient(circle, rgba(120, 60, 140, 0.45), transparent 70%);
+  --bg-base: #07060f;
+}
+
+body.theme-dawn {
+  --blob-1: radial-gradient(circle, rgba(180, 110, 90, 0.55), transparent 70%);
+  --blob-2: radial-gradient(circle, rgba(160, 140, 90, 0.45), transparent 70%);
+  --blob-3: radial-gradient(circle, rgba(150, 90, 130, 0.40), transparent 70%);
+  --bg-base: #0d080a;
+}
+
+body.theme-obsidian {
+  --blob-1: radial-gradient(circle, rgba(40, 40, 45, 0.7), transparent 70%);
+  --blob-2: radial-gradient(circle, rgba(30, 35, 40, 0.6), transparent 70%);
+  --blob-3: radial-gradient(circle, rgba(50, 50, 55, 0.5), transparent 70%);
+  --bg-base: #030304;
+}
+
+/* ── Background Scene ────────────────────────────────────────── */
+.nod-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--bg-base, #0a0a0b);
+  overflow: hidden;
+  transition: background 0.8s var(--ease-soft);
+}
+
+.nod-bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: blobDrift 20s ease-in-out infinite alternate;
+  transition: background 0.8s var(--ease-soft);
+}
+
+.nod-bg-blob-1 {
+  width: 600px;
+  height: 600px;
+  background: var(--blob-1, radial-gradient(circle, rgba(160, 140, 120, 0.6), transparent 70%));
+  top: -10%;
+  left: -10%;
+  animation-delay: 0s;
+}
+
+.nod-bg-blob-2 {
+  width: 500px;
+  height: 500px;
+  background: var(--blob-2, radial-gradient(circle, rgba(100, 120, 140, 0.5), transparent 70%));
+  bottom: -5%;
+  right: -5%;
+  animation-delay: -7s;
+}
+
+.nod-bg-blob-3 {
+  width: 400px;
+  height: 400px;
+  background: var(--blob-3, radial-gradient(circle, rgba(140, 130, 150, 0.35), transparent 70%));
+  top: 40%;
+  left: 55%;
+  animation-delay: -13s;
+}
+
+@keyframes blobDrift {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(30px, -20px) scale(1.05); }
+  66%  { transform: translate(-20px, 30px) scale(0.97); }
+  100% { transform: translate(15px, 15px) scale(1.03); }
+}
+
+/* ── Typography ──────────────────────────────────────────────── */
+.text-primary   { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-tertiary  { color: var(--text-tertiary); }
+
+/* ── Layout Helpers ──────────────────────────────────────────── */
+.center-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Focus Visible ───────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid rgba(255,255,255,0.3);
+  outline-offset: 3px;
+}
